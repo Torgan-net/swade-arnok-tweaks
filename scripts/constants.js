@@ -1,5 +1,5 @@
 export const MODULE_ID = "swade-arnok-tweaks";
-export const VERSION = "1.5.0";
+export const VERSION = "1.6.0";
 export const API_VERSION = 1;
 
 /** Option d'update posée sur les écritures du module, pour que ses hooks les ignorent */

@@ -109,7 +109,7 @@ test("1.4.0 : preUpdateCombatant enregistré (instantané avant mise hors combat
   assert.ok(handler("on", "preUpdateCombatant"));
 });
 
-test("1.5.0 : version annoncée", async () => {
+test("1.6.0 : version annoncée", async () => {
   const { VERSION } = await import("../../scripts/constants.js");
-  assert.equal(VERSION, "1.5.0");
+  assert.equal(VERSION, "1.6.0");
 });

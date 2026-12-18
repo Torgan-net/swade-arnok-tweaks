@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.6.0
+
+### Ajouté
+- **Nombre de Prouesses** (SWADE Tools) : reprise de l'ancien module `st-prouesses` 1.0.2. « ×N » s'affiche à côté de « Prouesse » sur chaque cible d'une attaque faite avec une arme (pas les pouvoirs ni les dégâts).
+  - Réglages du **monde**, **proposés seulement si SWADE Tools est actif** : « SWADE Tools : afficher le nombre de Prouesses » (coché par défaut) et « afficher le nombre à partir de » (1 ou 2). Pris en compte tout de suite, sans recharger.
+  - Sans SWADE Tools actif, rien n'est chargé ni enveloppé. Aucun fichier de SWADE Tools n'est modifié ; si sa version n'est plus reconnue, la fonction se désactive seule avec un message au MJ.
+  - Code : `rules/prouesses.js` (pur) et `services/prouesses.js`. 13 tests Node.
+- Manifeste : SWADE Tools recommandé (4.1.4 minimum) ; `st-prouesses` déclaré en conflit (à désactiver : le même badge serait compté deux fois sinon).
+
+### Migration depuis st-prouesses
+- Désactiver `st-prouesses`, activer la fonction dans les réglages du module. Son réglage « afficher à partir de » n'est pas repris (à ressaisir). Les anciens messages du chat gardent leur badge : la classe CSS `st-prouesses-count` est conservée.
+
 ## 1.5.0
 
 ### Publication

@@ -26,5 +26,6 @@ test("manifeste : fichiers déclarés présents", () => {
 test("manifeste : dépendances", () => {
   assert.deepEqual(m.relationships.systems.map((s) => s.id), ["swade"]);
   assert.equal(m.relationships.requires, undefined, "aucun module requis");
-  assert.deepEqual(m.relationships.recommends.map((r) => r.id), ["monks-little-details"]);
+  assert.deepEqual(m.relationships.recommends.map((r) => r.id), ["monks-little-details", "swade-tools"]);
+  assert.deepEqual(m.relationships.conflicts.map((c) => c.id), ["st-prouesses"]);
 });

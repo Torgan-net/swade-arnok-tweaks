@@ -1,9 +1,9 @@
 # CLAUDE.md — SWADE Arnok's Tweaks
 
-Module Foundry VTT **v14** pour le système **SWADE 6.x** : groupes du suivi de combat, curseur actif, corrections d'affichage des icônes d'état.
+Module Foundry VTT **v14** pour le système **SWADE 6.x** : groupes du suivi de combat, curseur actif, corrections d'affichage des icônes d'état, nombre de Prouesses des attaques SWADE Tools (ancien `st-prouesses`, intégré en 1.6.0).
 
 - Identifiant : `swade-arnok-tweaks` (`swade-tweaks` jusqu'à la 1.4.1) · dépôt : `Torgan-net/swade-arnok-tweaks`.
-- Dépendances : système `swade` (requis) ; `monks-little-details` recommandé ; aucun module requis. Quench facultatif (lots dans `tests/quench`, chargés par `main.js`, donc livrés dans le zip).
+- Dépendances : système `swade` (requis) ; `monks-little-details` et `swade-tools` recommandés ; aucun module requis. Le nombre de Prouesses n'agit que si SWADE Tools est actif ET le réglage `prouesses` coché ; il enveloppe `RollControl.prototype.attackTarget` au `setup` (voir `services/prouesses.js`), sans libWrapper. Quench facultatif (lots dans `tests/quench`, chargés par `main.js`, donc livrés dans le zip).
 - Langue de travail : français.
 
 ## Livrer une version

@@ -12,7 +12,7 @@ Le module ne crée aucune fenêtre et n'ajoute aucune macro : il corrige ou comp
 3. Activer **SWADE Arnok's Tweaks** dans le monde.
 
 **Prérequis** : Foundry VTT v14, système SWADE 6.0 ou plus récent.
-**Recommandé** : [Monk's Little Details](https://foundryvtt.com/packages/monks-little-details). Il n'est pas obligatoire, mais trois des corrections d'affichage ne concernent que lui.
+**Recommandé** : [Monk's Little Details](https://foundryvtt.com/packages/monks-little-details) (trois des corrections d'affichage ne concernent que lui) et **SWADE Tools** 4.1.4 ou plus (nombre de Prouesses). Aucun n'est obligatoire.
 
 > Ce module s'appelait `swade-tweaks` jusqu'à la version 1.4.1. Pour passer à la nouvelle version, désinstallez l'ancien module, installez celui-ci par le manifeste, puis activez-le dans chaque monde.
 
@@ -47,6 +47,14 @@ Si le MJ choisit un autre meneur pour un groupe pendant le round, la carte du gr
 
 - **Groupe entièrement caché** : les joueurs ne le voient plus dans le suivi ; le MJ le voit toujours, grisé.
 - **Groupe entièrement hors combat** : son en-tête est barré et atténué, son image passe en niveaux de gris.
+
+## Nombre de Prouesses (SWADE Tools)
+
+Quand **SWADE Tools** est actif dans le monde, chaque cible d'une attaque faite avec une arme affiche « ×N » à côté de « Prouesse » (×2, ×3…). Les pouvoirs et les jets de dégâts ne sont pas concernés.
+
+Deux réglages du monde, **proposés seulement si SWADE Tools est actif** : activer ou non la fonction (activée par défaut), et le seuil d'affichage (dès une Prouesse, ou à partir de deux). Ils agissent tout de suite. Aucun fichier de SWADE Tools n'est modifié ; si une version future n'est plus reconnue, la fonction se désactive seule avec un message au MJ.
+
+> Remplace l'ancien module `st-prouesses` : désactivez-le, sans quoi le nombre serait compté deux fois.
 
 ## Définir le combattant actif
 
