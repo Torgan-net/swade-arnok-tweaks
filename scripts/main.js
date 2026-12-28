@@ -9,8 +9,8 @@ import { registerHudSettings, refreshHudFixes, stopPaletteClamp } from "./servic
 import { snapshotLeaderChange, snapshotDefeat, applyLeaderChange, promoteNextLeader, decorateTracker, trackCard, seedCardMemory } from "./services/group-state.js";
 import { registerProuessesSettings, installProuesses, checkWrapperCalled } from "./services/prouesses.js";
 import {
-  installFreeReroll, tagAttributeRoll, tagSkillRoll, tagMessage, decorateMessage,
-  decorateActorSheet, addItemHeaderControl, decorateItemSheet
+  installFreeReroll, tagMessage, decorateMessage,
+  decorateActorSheet, decorateItemSheet
 } from "./services/free-reroll.js";
 import { buildApi } from "./api.js";
 
@@ -91,13 +91,10 @@ Hooks.on("canvasReady", () => {
 // Nombre de Prouesses (SWADE Tools) : contrôle de compatibilité
 Hooks.on("renderChatMessageHTML", checkWrapperCalled);
 
-// Relances gratuites : trait noté au jet, boutons et fiches en vert, déclaration sur les objets
-Hooks.on("swadePreRollAttribute", tagAttributeRoll);
-Hooks.on("swadePreRollSkill", tagSkillRoll);
+// Relances gratuites : trait lu sur le jet, boutons et fiches en vert, déclaration sur les objets
 Hooks.on("preCreateChatMessage", tagMessage);
 Hooks.on("renderChatMessageHTML", decorateMessage);
 Hooks.on("renderActorSheetV2", decorateActorSheet);
-Hooks.on("getHeaderControlsSwadeItemSheetV2", addItemHeaderControl);
 Hooks.on("renderSwadeItemSheetV2", decorateItemSheet);
 
 // Tests d'intégration, chargés seulement si Quench est actif

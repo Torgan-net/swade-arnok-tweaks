@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.7.1
+
+### Changé
+- La déclaration des relances gratuites se fait dans l'onglet **Propriétés** de la fiche de l'objet (bloc « Relance gratuite », enregistré à chaque changement), au lieu du menu « ⋮ ».
+
+### Corrigé
+- Chat : les jets n'étaient jamais reconnus, le bouton « Relance gratuite » (SWADE Tools compris) restait classique.
+- Fiches : le dé d'un trait à relance gratuite est vert, au lieu d'être entouré d'un cadre.
+
 ## 1.7.0
 
 ### Ajouté

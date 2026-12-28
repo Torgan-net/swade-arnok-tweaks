@@ -60,7 +60,7 @@ Deux réglages du monde, **proposés seulement si SWADE Tools est actif** : acti
 
 SWADE et SWADE Tools proposent « Relance gratuite » sur tous les jets. Le module signale en **vert** ceux qui y ont réellement droit.
 
-**Déclarer** : ouvrir la fiche d'un Atout (ou d'un Handicap, d'une capacité, d'un équipement), menu **⋮ → Relance gratuite…**, cocher les attributs et choisir les compétences. La fiche de l'objet rappelle ensuite ce qu'il accorde.
+**Déclarer** : ouvrir la fiche d'un Atout (ou d'un Handicap, d'une capacité, d'un équipement), onglet **Propriétés**, bloc **Relance gratuite** : cocher les attributs et choisir les compétences. C'est enregistré aussitôt.
 
 **En jeu**, pour tout personnage qui possède l'objet :
 

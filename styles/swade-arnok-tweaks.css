@@ -118,10 +118,17 @@ li.combatant-group.swade-arnok-tweaks--defeated > .group-header > img.token-imag
 }
 
 /* ===== Relances gratuites (1.7.0) ===== */
-body { --swade-arnok-tweaks-reroll-color: #1b7f2a; }
-body.theme-dark, .theme-dark { --swade-arnok-tweaks-reroll-color: #5fd36a; }
+/* Le filtre amène les dés (SVG noirs en <img>) à la couleur du texte */
+body {
+  --swade-arnok-tweaks-reroll-color: #1b7f2a;
+  --swade-arnok-tweaks-reroll-die: brightness(0) saturate(100%) invert(98.6%) sepia(98.4%) saturate(2113%) hue-rotate(54.5deg) brightness(50%);
+}
+body.theme-dark, .theme-dark {
+  --swade-arnok-tweaks-reroll-color: #5fd36a;
+  --swade-arnok-tweaks-reroll-die: brightness(0) saturate(100%) invert(64.5%) sepia(26.5%) saturate(801%) hue-rotate(75deg) brightness(102.8%);
+}
 
-/* Fiches : nom et modificateur en vert, dé cerclé */
+/* Fiches : nom, modificateur et dé en vert */
 .attribute.swade-arnok-tweaks--free-reroll .attribute-label,
 .attribute.swade-arnok-tweaks--free-reroll .modifier,
 li.skill.swade-arnok-tweaks--free-reroll .skill-name,
@@ -130,9 +137,9 @@ li.skill.swade-arnok-tweaks--free-reroll > a {
   color: var(--swade-arnok-tweaks-reroll-color) !important;
   font-weight: bold;
 }
-.attribute.swade-arnok-tweaks--free-reroll [data-attribute],
-li.skill.swade-arnok-tweaks--free-reroll .skill-die {
-  box-shadow: 0 0 0 2px var(--swade-arnok-tweaks-reroll-color);
+.attribute.swade-arnok-tweaks--free-reroll img.die,
+li.skill.swade-arnok-tweaks--free-reroll img.skill-die-icon {
+  filter: var(--swade-arnok-tweaks-reroll-die) !important;
 }
 
 /* Chat : boutons « Relance gratuite » de SWADE et de SWADE Tools */

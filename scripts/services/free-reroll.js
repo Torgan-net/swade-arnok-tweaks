@@ -1,13 +1,13 @@
 /**
  * Service : relances gratuites.
- *  - déclaration sur un objet (Atout, Handicap, capacité, équipement) par le menu « ⋮ » de sa fiche ;
+ *  - déclaration sur un objet (Atout, Handicap, capacité, équipement) dans l'onglet Propriétés de sa fiche ;
  *  - traits concernés en vert sur les fiches d'acteur ;
  *  - bouton « Relance gratuite » (SWADE et SWADE Tools) en vert sur leurs jets.
  *
- * Le trait d'un jet est noté au moment du jet :
- *  - jets SWADE : dans les options du jet (hooks swadePreRollAttribute / swadePreRollSkill), que SWADE
- *    conserve dans le message et dans les relances ;
- *  - jets SWADE Tools : dans les drapeaux « swade-tools » du message, que SWADE Tools recopie dans ses relances.
+ * Trait d'un jet :
+ *  - jets SWADE : lu sur le dé de trait. La fenêtre de jet de SWADE reconstruit le jet, les options
+ *    ajoutées avant elle sont perdues ; le nom du dé reste dans le message et dans les relances ;
+ *  - jets SWADE Tools : drapeaux « swade-tools » du message, que SWADE Tools recopie dans ses relances.
  */
 import { MODULE_ID } from "../constants.js";
 import { ATTRIBUTES, cleanDeclaration, isEmptyDeclaration, splitSkills, findSources } from "../rules/free-reroll.js";
@@ -19,6 +19,7 @@ export const CHARROLL_PATH = "modules/swade-tools/scripts/class/CharRoll.js";
 
 const CLASS = `${MODULE_ID}--free-reroll`;
 const NOTE_CLASS = `${MODULE_ID}--free-reroll-note`;
+const BOX_CLASS = `${MODULE_ID}--free-reroll-box`;
 const WRAP_MARK = "__arnokFreeReroll";
 
 export const readDeclaration = (item) => cleanDeclaration(item?.flags?.[MODULE_ID]?.[FLAG]);
@@ -28,20 +29,31 @@ export const freeRerollSources = (actor, trait) => findSources(actor?.items, tra
 
 const skillTrait = (skill, name = skill?.name) => ({ type: "skill", name, swid: skill?.system?.swid ?? null });
 
-/* ---------- Noter le trait au moment du jet ---------- */
+/* ---------- Reconnaître le trait d'un jet ---------- */
 
-export function tagAttributeRoll(actor, attribute, roll) {
-  if (roll?.options) roll.options[TRAIT_KEY] = { type: "attribute", key: attribute };
+/** Trait d'un jet SWADE, d'après le nom porté par son dé de trait (« 1d8x[Athlétisme] »). */
+export function traitFromRoll(roll, actor) {
+  if (roll?.options?.rollType !== "trait") return null;
+  const term = roll.terms?.[0];
+  const name = (term?.rolls?.[0]?.terms?.[0] ?? term)?.options?.flavor;
+  if (!name) return null;
+  const skill = Array.from(actor?.items ?? []).find((i) => i.type === "skill" && i.name === name);
+  if (skill) return skillTrait(skill);
+  const key = ATTRIBUTES.find((a) => attributeLabel(a) === name);
+  return key ? { type: "attribute", key } : skillTrait(null, name);
 }
 
-export function tagSkillRoll(actor, skill, roll) {
-  if (roll?.options && skill) roll.options[TRAIT_KEY] = skillTrait(skill);
+/** Trait d'un message : dé des jets SWADE, sinon drapeau posé sur les jets de SWADE Tools. */
+function traitFromMessage(message, actor) {
+  const flagged = message.flags?.[ST_ID]?.[TRAIT_KEY];
+  if (flagged) return flagged;
+  return message.rolls?.map((r) => traitFromRoll(r, actor)).find(Boolean) ?? null;
 }
 
-/** preCreateChatMessage : recopie le trait là où les relances de SWADE Tools le conservent. */
+/** preCreateChatMessage : note le trait là où les relances de SWADE Tools le conservent. */
 export function tagMessage(message) {
-  if (!game.modules.get(ST_ID)?.active) return;
-  const trait = message.rolls?.[0]?.options?.[TRAIT_KEY];
+  if (!game.modules.get(ST_ID)?.active || !message.rolls?.length) return;
+  const trait = traitFromMessage(message, ChatMessage.getSpeakerActor(message.speaker));
   if (trait) message.updateSource({ [`flags.${ST_ID}.${TRAIT_KEY}`]: trait });
 }
 
@@ -88,10 +100,11 @@ function isLockedCritfail(message, actor) {
 /** renderChatMessageHTML : la classe posée sur le message colore les boutons, même ajoutés après coup. */
 export function decorateMessage(message, html) {
   if (!message.isContentVisible) return;
-  const trait = message.rolls?.map((r) => r.options?.[TRAIT_KEY]).find(Boolean) ?? message.flags?.[ST_ID]?.[TRAIT_KEY];
-  if (!trait) return;
+  if (!message.rolls?.length) return;
   const actor = ChatMessage.getSpeakerActor(message.speaker);
   if (!actor || isLockedCritfail(message, actor)) return;
+  const trait = traitFromMessage(message, actor);
+  if (!trait) return;
   const sources = freeRerollSources(actor, trait);
   if (!sources.length) return;
   html.classList.add(CLASS);
@@ -147,60 +160,48 @@ async function skillNames(item) {
 
 const escape = (text) => foundry.utils.escapeHTML(String(text));
 
-export async function openDeclarationDialog(item) {
+function saveDeclaration(item, box) {
+  const declaration = cleanDeclaration({
+    attributes: [...box.querySelectorAll("input[data-attribute-key]:checked")].map((i) => i.dataset.attributeKey),
+    skills: [...box.querySelector("multi-select").value, ...splitSkills(box.querySelector("input[data-extra]").value)]
+  });
+  return isEmptyDeclaration(declaration)
+    ? item.unsetFlag(MODULE_ID, FLAG)
+    : item.setFlag(MODULE_ID, FLAG, declaration);
+}
+
+/**
+ * renderSwadeItemSheetV2 : bloc « Relance gratuite » de l'onglet Propriétés, enregistré à chaque changement.
+ * Les champs n'ont pas d'attribut name, et leurs événements ne remontent pas au formulaire de SWADE.
+ */
+export async function decorateItemSheet(app, html) {
+  const item = app.document;
+  const tab = html.querySelector('[data-tab="properties"][data-group]:not(a)');
+  if (!tab || item.type === "skill") return;
   const current = readDeclaration(item);
-  const names = await skillNames(item);
+  const editable = Boolean(item.isOwner && app.isEditable);
+  if (!editable && isEmptyDeclaration(current)) return tab.querySelector(`.${BOX_CLASS}`)?.remove();
+
+  const names = editable ? await skillNames(item) : new Set();
   for (const s of current.skills) names.add(s);
-  const boxes = ATTRIBUTES.map((a) => `<label class="checkbox"><input type="checkbox" name="attributes" value="${a}"
-    ${current.attributes.includes(a) ? "checked" : ""}> ${escape(attributeLabel(a))}</label>`).join("");
+  const disabled = editable ? "" : "disabled";
+  const boxes = ATTRIBUTES.map((a) => `<label class="checkbox"><input type="checkbox" data-attribute-key="${a}"
+    ${current.attributes.includes(a) ? "checked" : ""} ${disabled}> ${escape(attributeLabel(a))}</label>`).join("");
   const options = [...names].sort((a, b) => a.localeCompare(b, game.i18n.lang))
     .map((n) => `<option value="${escape(n)}" ${current.skills.includes(n) ? "selected" : ""}>${escape(n)}</option>`).join("");
-  const content = `
-    <fieldset class="${MODULE_ID}--attributes"><legend>Attributs</legend>${boxes}</fieldset>
-    <div class="form-group stacked"><label>Compétences</label><multi-select name="skills">${options}</multi-select></div>
+
+  const box = document.createElement("fieldset");
+  box.className = BOX_CLASS;
+  box.innerHTML = `<legend>Relance gratuite</legend>
+    <div class="${MODULE_ID}--attributes">${boxes}</div>
+    <div class="form-group stacked"><label>Compétences</label><multi-select ${disabled}>${options}</multi-select></div>
     <div class="form-group stacked"><label>Autres compétences (séparées par des virgules)</label>
-      <input type="text" name="extra"></div>`;
-
-  return foundry.applications.api.DialogV2.prompt({
-    window: { title: `Relance gratuite : ${item.name}` },
-    position: { width: 460 },
-    content,
-    ok: {
-      label: "Enregistrer",
-      callback: (event, button) => {
-        const form = button.form;
-        const declaration = cleanDeclaration({
-          attributes: [...form.querySelectorAll('[name="attributes"]:checked')].map((i) => i.value),
-          skills: [...form.querySelector("multi-select").value, ...splitSkills(form.elements.extra.value)]
-        });
-        return isEmptyDeclaration(declaration)
-          ? item.unsetFlag(MODULE_ID, FLAG)
-          : item.setFlag(MODULE_ID, FLAG, declaration);
-      }
-    },
-    rejectClose: false
+      <input type="text" data-extra ${disabled}></div>`;
+  box.addEventListener("change", (event) => {
+    event.stopPropagation();
+    if (editable) saveDeclaration(item, box);
   });
-}
-
-/** getHeaderControlsSwadeItemSheetV2 : entrée du menu « ⋮ » de la fiche d'objet. */
-export function addItemHeaderControl(app, controls) {
-  const item = app.document;
-  if (!item?.isOwner || !app.isEditable || item.type === "skill") return;
-  controls.push({
-    action: `${MODULE_ID}.freeReroll`,
-    icon: "fa-solid fa-rotate-right",
-    label: "Relance gratuite…",
-    onClick: () => openDeclarationDialog(item)
-  });
-}
-
-/** renderSwadeItemSheetV2 : rappel en tête de fiche de ce que l'objet accorde. */
-export function decorateItemSheet(app, html) {
-  html.querySelector(`.${NOTE_CLASS}`)?.remove();
-  const { attributes, skills } = readDeclaration(app.document);
-  if (!attributes.length && !skills.length) return;
-  const note = document.createElement("div");
-  note.className = NOTE_CLASS;
-  note.textContent = `Relance gratuite : ${[...attributes.map(attributeLabel), ...skills].join(", ")}`;
-  html.querySelector(".window-content")?.prepend(note);
+  // Après l'attente : un rendu concurrent a pu déjà poser le bloc
+  tab.querySelector(`.${BOX_CLASS}`)?.remove();
+  tab.append(box);
 }
