@@ -14,6 +14,7 @@ Hooks.once("swade-arnok-tweaks.ready", (api) => { /* … */ });
 |---|---|
 | `getLeader(group)` | le combattant meneur d'un groupe (`system.leader`), ou `null` |
 | `groupOf(combatant)` | le groupe d'un combattant, ou `null` |
+| `freeRerollSources(actor, trait)` | noms des objets donnant une relance gratuite ; `trait` = `{ type: "attribute", key: "vigor" }` ou `{ type: "skill", name, swid }` (1.7.0) |
 | `canSetActive(combatant)` | `true` si l'utilisateur est MJ, le combat lancé et le combattant pas déjà actif (1.2.0) |
 
 ## Actions

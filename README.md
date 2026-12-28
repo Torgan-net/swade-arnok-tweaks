@@ -56,6 +56,19 @@ Deux réglages du monde, **proposés seulement si SWADE Tools est actif** : acti
 
 > Remplace l'ancien module `st-prouesses` : désactivez-le, sans quoi le nombre serait compté deux fois.
 
+## Relances gratuites
+
+SWADE et SWADE Tools proposent « Relance gratuite » sur tous les jets. Le module signale en **vert** ceux qui y ont réellement droit.
+
+**Déclarer** : ouvrir la fiche d'un Atout (ou d'un Handicap, d'une capacité, d'un équipement), menu **⋮ → Relance gratuite…**, cocher les attributs et choisir les compétences. La fiche de l'objet rappelle ensuite ce qu'il accorde.
+
+**En jeu**, pour tout personnage qui possède l'objet :
+
+- l'attribut ou la compétence apparaît en vert sur sa fiche (le survol du nom indique la source) ;
+- sur le jet, le bouton « Relance gratuite » est vert et le message nomme l'objet.
+
+Un équipement ne compte que s'il est en main ou porté. Déclarer un attribut ne couvre pas les compétences qui lui sont liées. Les conditions particulières d'un Atout (« seulement contre… ») ne sont pas vérifiées : c'est à la table d'en juger. Un Atout déjà présent sur plusieurs personnages doit être déclaré sur chacun de ses exemplaires : déclarez-le de préférence sur l'Atout du monde ou du compendium avant de le glisser sur les fiches.
+
 ## Définir le combattant actif
 
 Pendant un combat lancé, le MJ peut faire un **clic droit** sur un combattant du suivi et choisir **« Définir comme combattant actif »**. Le tour passe directement à ce combattant, sans faire défiler tous les tours intermédiaires.
@@ -82,7 +95,8 @@ Réglages proposés **seulement si Monk's Little Details est actif** :
 
 ## Ce que le module modifie dans le monde
 
-- Seul le **MJ connecté** écrit dans le monde : nom, image et meneur des groupes, carte et initiative lors d'un changement de meneur, combattant actif.
+- La déclaration d'une relance gratuite est enregistrée sur l'objet, par quiconque peut le modifier.
+- Pour le reste, seul le **MJ connecté** écrit dans le monde : nom, image et meneur des groupes, carte et initiative lors d'un changement de meneur, combattant actif.
 - Les corrections d'affichage ne touchent à aucune donnée : elles sont propres à chaque joueur.
 - Désactiver le module ne casse rien : les groupes gardent leur nom et leur image actuels.
 

@@ -8,6 +8,10 @@ import { addMenuEntry, patchTrackerMenus } from "./services/turns.js";
 import { registerHudSettings, refreshHudFixes, stopPaletteClamp } from "./services/hud-fixes.js";
 import { snapshotLeaderChange, snapshotDefeat, applyLeaderChange, promoteNextLeader, decorateTracker, trackCard, seedCardMemory } from "./services/group-state.js";
 import { registerProuessesSettings, installProuesses, checkWrapperCalled } from "./services/prouesses.js";
+import {
+  installFreeReroll, tagAttributeRoll, tagSkillRoll, tagMessage, decorateMessage,
+  decorateActorSheet, addItemHeaderControl, decorateItemSheet
+} from "./services/free-reroll.js";
 import { buildApi } from "./api.js";
 
 const COMBATANT_FIELDS = ["group", "name", "img"];
@@ -60,6 +64,7 @@ Hooks.on("renderCombatTracker", (app, html) => {
 // 1) Directement dans la classe du suivi (celle de SWADE, fixée à son init)
 Hooks.once("setup", () => {
   installProuesses();
+  installFreeReroll();
   const patched = patchTrackerMenus(CONFIG.ui?.combat);
   console.log(`${MODULE_ID} | menus du suivi enveloppés :`, patched);
 });
@@ -85,6 +90,15 @@ Hooks.on("canvasReady", () => {
 
 // Nombre de Prouesses (SWADE Tools) : contrôle de compatibilité
 Hooks.on("renderChatMessageHTML", checkWrapperCalled);
+
+// Relances gratuites : trait noté au jet, boutons et fiches en vert, déclaration sur les objets
+Hooks.on("swadePreRollAttribute", tagAttributeRoll);
+Hooks.on("swadePreRollSkill", tagSkillRoll);
+Hooks.on("preCreateChatMessage", tagMessage);
+Hooks.on("renderChatMessageHTML", decorateMessage);
+Hooks.on("renderActorSheetV2", decorateActorSheet);
+Hooks.on("getHeaderControlsSwadeItemSheetV2", addItemHeaderControl);
+Hooks.on("renderSwadeItemSheetV2", decorateItemSheet);
 
 // Tests d'intégration, chargés seulement si Quench est actif
 Hooks.on("quenchReady", async (quench) => {

@@ -116,3 +116,41 @@ li.combatant-group.swade-arnok-tweaks--defeated > .group-header > img.token-imag
   line-height: 1.35;
   background: rgba(0, 0, 0, 0.12);
 }
+
+/* ===== Relances gratuites (1.7.0) ===== */
+body { --swade-arnok-tweaks-reroll-color: #1b7f2a; }
+body.theme-dark, .theme-dark { --swade-arnok-tweaks-reroll-color: #5fd36a; }
+
+/* Fiches : nom et modificateur en vert, dé cerclé */
+.attribute.swade-arnok-tweaks--free-reroll .attribute-label,
+.attribute.swade-arnok-tweaks--free-reroll .modifier,
+li.skill.swade-arnok-tweaks--free-reroll .skill-name,
+li.skill.swade-arnok-tweaks--free-reroll .skill-die-modifier,
+li.skill.swade-arnok-tweaks--free-reroll > a {
+  color: var(--swade-arnok-tweaks-reroll-color) !important;
+  font-weight: bold;
+}
+.attribute.swade-arnok-tweaks--free-reroll [data-attribute],
+li.skill.swade-arnok-tweaks--free-reroll .skill-die {
+  box-shadow: 0 0 0 2px var(--swade-arnok-tweaks-reroll-color);
+}
+
+/* Chat : boutons « Relance gratuite » de SWADE et de SWADE Tools */
+.chat-message.swade-arnok-tweaks--free-reroll button.free-reroll,
+.chat-message.swade-arnok-tweaks--free-reroll button.swadetools-freereroll {
+  background: #1b7f2a !important;
+  border-color: #0f5a1b !important;
+  color: #fff !important;
+}
+.swade-arnok-tweaks--free-reroll-note {
+  color: var(--swade-arnok-tweaks-reroll-color);
+  font-weight: bold;
+  text-align: center;
+}
+
+/* Fenêtre de déclaration */
+.swade-arnok-tweaks--attributes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+}

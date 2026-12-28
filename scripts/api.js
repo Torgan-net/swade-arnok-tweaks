@@ -1,6 +1,7 @@
 import { API_VERSION } from "./constants.js";
 import { getLeader, groupOf, syncGroup, syncAllGroups } from "./services/groups.js";
 import { canSetActive, setActiveCombatant } from "./services/turns.js";
+import { freeRerollSources } from "./services/free-reroll.js";
 import { computeTurnChange } from "./rules/turn-order.js";
 import { computePaletteShift } from "./rules/hud-clamp.js";
 import { nextLeaderId, computeCardTransfer } from "./rules/group-state.js";
@@ -18,6 +19,7 @@ export function buildApi() {
     canSetActive,
     promoteNextLeader,
     setActiveCombatant,
+    freeRerollSources,
     rules: Object.freeze({ groupLabel, isAutoName, computeGroupUpdates, computeTurnChange, computePaletteShift, nextLeaderId, computeCardTransfer })
   });
 }

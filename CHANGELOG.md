@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.7.0
+
+### Ajouté
+- **Relances gratuites** : sur un Atout (ou Handicap, capacité, équipement), menu « ⋮ » de la fiche → « Relance gratuite… » pour désigner les attributs et compétences concernés.
+  - Sur les fiches des personnages qui possèdent l'objet, ces traits sont en vert.
+  - Sur leurs jets, le bouton « Relance gratuite » de SWADE et de SWADE Tools passe au vert, avec le nom de l'objet source.
+  - Un équipement rangé ou seulement transporté ne compte pas.
+- API : `freeRerollSources(actor, trait)`.
+
 ## 1.6.0
 
 ### Ajouté
