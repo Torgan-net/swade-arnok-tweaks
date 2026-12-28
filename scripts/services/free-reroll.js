@@ -22,6 +22,30 @@ const NOTE_CLASS = `${MODULE_ID}--free-reroll-note`;
 const BOX_CLASS = `${MODULE_ID}--free-reroll-box`;
 const WRAP_MARK = "__arnokFreeReroll";
 
+const isEnabled = () => Boolean(game.settings.get(MODULE_ID, FLAG));
+
+/** Applique le réglage à ce qui est déjà affiché : messages du chat et fiches ouvertes. */
+function refresh() {
+  for (const element of document.querySelectorAll(".chat-message[data-message-id]")) {
+    element.classList.remove(CLASS);
+    element.querySelector(`.${NOTE_CLASS}`)?.remove();
+    const message = game.messages.get(element.dataset.messageId);
+    if (message) decorateMessage(message, element);
+  }
+  for (const app of foundry.applications.instances.values()) {
+    if (["Actor", "Item"].includes(app.document?.documentName)) app.render();
+  }
+}
+
+/** Réglage du monde (hook init). */
+export function registerFreeRerollSettings() {
+  game.settings.register(MODULE_ID, FLAG, {
+    name: "Relances gratuites : mise en évidence",
+    hint: "Signale en vert, sur les fiches et les jets, les traits à relance gratuite déclarés sur les Atouts et autres objets. Décoché, le bloc « Relance gratuite » des objets est masqué ; les déclarations sont conservées.",
+    scope: "world", config: true, type: Boolean, default: true, onChange: refresh
+  });
+}
+
 export const readDeclaration = (item) => cleanDeclaration(item?.flags?.[MODULE_ID]?.[FLAG]);
 
 /** Noms des objets donnant à cet acteur une relance gratuite sur ce trait. */
@@ -99,7 +123,7 @@ function isLockedCritfail(message, actor) {
 
 /** renderChatMessageHTML : la classe posée sur le message colore les boutons, même ajoutés après coup. */
 export function decorateMessage(message, html) {
-  if (!message.isContentVisible) return;
+  if (!isEnabled() || !message.isContentVisible) return;
   if (!message.rolls?.length) return;
   const actor = ChatMessage.getSpeakerActor(message.speaker);
   if (!actor || isLockedCritfail(message, actor)) return;
@@ -128,6 +152,7 @@ export function decorateActorSheet(app, html) {
   const actor = app?.actor ?? app?.document;
   if (!actor?.items) return;
   for (const el of html.querySelectorAll(`.${CLASS}`)) el.classList.remove(CLASS);
+  if (!isEnabled()) return;
   for (const button of html.querySelectorAll(".attribute [data-attribute]")) {
     const box = button.closest(".attribute");
     const sources = freeRerollSources(actor, { type: "attribute", key: button.dataset.attribute });
@@ -178,6 +203,7 @@ export async function decorateItemSheet(app, html) {
   const item = app.document;
   const tab = html.querySelector('[data-tab="properties"][data-group]:not(a)');
   if (!tab || item.type === "skill") return;
+  if (!isEnabled()) return tab.querySelector(`.${BOX_CLASS}`)?.remove();
   const current = readDeclaration(item);
   const editable = Boolean(item.isOwner && app.isEditable);
   if (!editable && isEmptyDeclaration(current)) return tab.querySelector(`.${BOX_CLASS}`)?.remove();

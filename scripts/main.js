@@ -9,7 +9,7 @@ import { registerHudSettings, refreshHudFixes, stopPaletteClamp } from "./servic
 import { snapshotLeaderChange, snapshotDefeat, applyLeaderChange, promoteNextLeader, decorateTracker, trackCard, seedCardMemory } from "./services/group-state.js";
 import { registerProuessesSettings, installProuesses, checkWrapperCalled } from "./services/prouesses.js";
 import {
-  installFreeReroll, tagMessage, decorateMessage,
+  registerFreeRerollSettings, installFreeReroll, tagMessage, decorateMessage,
   decorateActorSheet, decorateItemSheet
 } from "./services/free-reroll.js";
 import { buildApi } from "./api.js";
@@ -20,6 +20,7 @@ Hooks.once("init", () => {
   console.log(`${MODULE_ID} | v${VERSION}`);
   registerHudSettings();
   registerProuessesSettings();
+  registerFreeRerollSettings();
 });
 
 // Création d'un groupe (le meneur peut ne pas être encore rangé : rattrapé par createCombatant)

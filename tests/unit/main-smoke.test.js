@@ -84,6 +84,12 @@ test("init : enregistre les réglages d'affichage (portée client)", () => {
   assert.equal(def.scope, "client");
 });
 
+test("init : mise en évidence des relances gratuites, réglage du monde coché par défaut", () => {
+  const def = game.settings.registered.get("swade-arnok-tweaks.freeReroll");
+  assert.equal(def.scope, "world");
+  assert.equal(def.default, true);
+});
+
 test("ready : applique les corrections d'affichage", () => {
   handler("once", "ready")();
   assert.ok(document.body.classList.contains("swade-arnok-tweaks--status-colors"));
@@ -109,7 +115,7 @@ test("1.4.0 : preUpdateCombatant enregistré (instantané avant mise hors combat
   assert.ok(handler("on", "preUpdateCombatant"));
 });
 
-test("1.7.1 : version annoncée", async () => {
+test("1.8.0 : version annoncée", async () => {
   const { VERSION } = await import("../../scripts/constants.js");
-  assert.equal(VERSION, "1.7.1");
+  assert.equal(VERSION, "1.8.0");
 });

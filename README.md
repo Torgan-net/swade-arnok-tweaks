@@ -69,6 +69,8 @@ SWADE et SWADE Tools proposent « Relance gratuite » sur tous les jets. Le modu
 
 Un équipement ne compte que s'il est en main ou porté. Déclarer un attribut ne couvre pas les compétences qui lui sont liées. Les conditions particulières d'un Atout (« seulement contre… ») ne sont pas vérifiées : c'est à la table d'en juger. Un Atout déjà présent sur plusieurs personnages doit être déclaré sur chacun de ses exemplaires : déclarez-le de préférence sur l'Atout du monde ou du compendium avant de le glisser sur les fiches.
 
+Le MJ peut couper la fonction dans les réglages du module (**Relances gratuites : mise en évidence**, coché par défaut). Les déclarations faites sur les objets sont conservées.
+
 ## Définir le combattant actif
 
 Pendant un combat lancé, le MJ peut faire un **clic droit** sur un combattant du suivi et choisir **« Définir comme combattant actif »**. Le tour passe directement à ce combattant, sans faire défiler tous les tours intermédiaires.

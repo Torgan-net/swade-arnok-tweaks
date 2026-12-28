@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.8.0
+
+### Ajouté
+- Réglage du monde **« Relances gratuites : mise en évidence »** (coché par défaut). Décoché : plus de vert sur les fiches ni sur les jets, et le bloc « Relance gratuite » des objets est masqué. Les déclarations sont conservées. Pris en compte tout de suite, sans recharger.
+
 ## 1.7.1
 
 ### Changé
